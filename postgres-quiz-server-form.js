@@ -14,9 +14,6 @@ const pool = new Pool({
 const port = process.env.PORT || 3000;
 
 
-app.use(bodyParser.json());
-
-
 
 // Test route
 app.get('/api/test', (req, res) => {
