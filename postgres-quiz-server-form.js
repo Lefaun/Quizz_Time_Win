@@ -56,7 +56,25 @@ app.post('/api/submit-questions', async (req, res) => {
         client.release();
     }
 });
+// Cria a tabela automaticamente se ela ainda não existir na base de dados
+async function initDB() {
+  try {
+    await pool.query(`
+      CREATE TABLE IF NOT EXISTS questions (
+        id SERIAL PRIMARY KEY,
+        question TEXT NOT NULL,
+        option1 TEXT NOT NULL,
+        option2 TEXT NOT NULL,
+        correct_answer INTEGER NOT NULL
+      );
+    `);
+    console.log('Tabela "questions" verificada/criada com sucesso!');
+  } catch (err) {
+    console.error('Erro ao criar tabela:', err);
+  }
+}
 
+initDB();
 // Get random questions
 app.get('/api/questions', async (req, res) => {
     try {
