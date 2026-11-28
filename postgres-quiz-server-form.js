@@ -13,8 +13,7 @@ const pool = new Pool({
 
 const port = process.env.PORT || 3000;
 
-const path = require('path');
-const express = require('express');
+app.use(express.static(__dirname));
 
 
 // Se o HTML e o styles.css estão na pasta raiz (junto ao servidor):
