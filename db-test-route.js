@@ -10,4 +10,12 @@ app.get('/api/test-db', async (req, res) => {
     } finally {
         client.release();
     }
+    const { Pool } = require('pg');
+
+const pool = new Pool({
+  connectionString: process.env.DATABASE_URL,
+  ssl: {
+    rejectUnauthorized: false // Obrigatório ao usar o External URL do Render
+  }
+});
 });
