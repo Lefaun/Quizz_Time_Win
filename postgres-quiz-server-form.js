@@ -14,7 +14,12 @@ const pool = new Pool({
 const port = process.env.PORT || 3000;
 
 const path = require('path');
+const express = require('express');
+const path = require('path');
+const app = express();
 
+// Se o HTML e o styles.css estão na pasta raiz (junto ao servidor):
+app.use(express.static(__dirname));
 // Ajusta 'public' e 'nome-do-teu-ficheiro.html' conforme a tua estrutura de pastas
 app.get('/', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'index.html'));
