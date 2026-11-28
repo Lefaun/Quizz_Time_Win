@@ -4,18 +4,23 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Quiz Game - Adicionar Questões</title>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
     <h1>Quiz Game</h1>
     
     <div class="navigation">
         <button onclick="window.location.href='play.html'" class="play-button">Jogar Quiz</button>
+        <a href="/pontuacoes.html" class="play-button">Pontuações</a>
     </div>
     
     <h2>Adicionar Novas Questões</h2>
     
     <form id="quizForm">
+        <div class="form-group">
+            <label for="authorName">O teu nome:</label>
+            <input type="text" id="authorName" placeholder="O teu nome" required>
+        </div>
         <div id="questionsContainer">
             <div class="submit-form">
                 <div class="form-group">

@@ -34,13 +34,20 @@ document.getElementById('quizForm').addEventListener('submit', async function(e)
 
     const questions = [];
     const forms = document.getElementsByClassName('submit-form');
+    const author = document.getElementById('authorName')?.value.trim();
+    if (!author) {
+        statusMessage.textContent = 'Indica o teu nome antes de enviar.';
+        statusMessage.className = 'error';
+        return;
+    }
     
     for (let form of forms) {
         questions.push({
             question: form.querySelector('.question').value,
             option1: form.querySelector('.option1').value,
             option2: form.querySelector('.option2').value,
-            correctAnswer: parseInt(form.querySelector('.correctAnswer').value)
+            correctAnswer: parseInt(form.querySelector('.correctAnswer').value),
+            author
         });
     }
 

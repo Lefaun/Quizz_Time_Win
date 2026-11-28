@@ -60,16 +60,34 @@ function displayQuestion() {
     const question = questions[currentQuestionIndex];
     const options = [question.option1, question.option2];
 
-    questionContainer.innerHTML = `
-        <div class="question-card">
-            <p class="question-author"><small>Submetida por: <strong>${question.author || 'Anónimo'}</strong></small></p>
-            <h2>Questão ${currentQuestionIndex + 1}</h2>
-            <p>${question.question}</p>
-            ${options.map((option, index) => `
-                <button class="option-button" onclick="checkAnswer(${index})">${option}</button>
-            `).join('')}
-        </div>
-    `;
+    questionContainer.replaceChildren();
+    const card = document.createElement('div');
+    card.className = 'question-card';
+
+    const author = document.createElement('p');
+    author.className = 'question-author';
+    const authorSmall = document.createElement('small');
+    authorSmall.textContent = 'Submetida por: ';
+    const authorName = document.createElement('strong');
+    authorName.textContent = question.author || 'Anónimo';
+    authorSmall.appendChild(authorName);
+    author.appendChild(authorSmall);
+
+    const heading = document.createElement('h2');
+    heading.textContent = `Questão ${currentQuestionIndex + 1}`;
+    const text = document.createElement('p');
+    text.textContent = question.question;
+    card.append(author, heading, text);
+
+    options.forEach((option, index) => {
+        const button = document.createElement('button');
+        button.className = 'option-button';
+        button.type = 'button';
+        button.textContent = option;
+        button.addEventListener('click', () => checkAnswer(index));
+        card.appendChild(button);
+    });
+    questionContainer.appendChild(card);
 }
 
 function checkAnswer(selectedOption) {
@@ -101,7 +119,7 @@ async function showGameOver() {
 
     // Guarda a pontuação na base de dados
     try {
-        await fetch('/api/scores', {
+        const response = await fetch('/api/scores', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
@@ -110,7 +128,8 @@ async function showGameOver() {
                 totalQuestions: questions.length
             })
         });
-        loadScores(); // Atualiza a lista de pontuações no ecrã
+        if (!response.ok) throw new Error('Falha ao guardar pontuação');
+        await loadScores();
     } catch (error) {
         console.error('Erro ao guardar pontuação:', error);
     }
@@ -123,9 +142,14 @@ async function loadScores() {
     try {
         const res = await fetch('/api/scores');
         const scores = await res.json();
-        scoresList.innerHTML = scores
-            .map(s => `<li><strong>${s.player_name}</strong>: ${s.score}/${s.total_questions} pontos</li>`)
-            .join('');
+        scoresList.replaceChildren();
+        scores.forEach(score => {
+            const item = document.createElement('li');
+            const name = document.createElement('strong');
+            name.textContent = score.player_name;
+            item.append(name, document.createTextNode(`: ${score.score}/${score.total_questions} pontos`));
+            scoresList.appendChild(item);
+        });
     } catch (error) {
         console.error('Erro ao carregar ranking:', error);
     }
