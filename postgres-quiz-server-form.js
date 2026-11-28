@@ -15,8 +15,7 @@ const port = process.env.PORT || 3000;
 
 const path = require('path');
 const express = require('express');
-const path = require('path');
-const app = express();
+
 
 // Se o HTML e o styles.css estão na pasta raiz (junto ao servidor):
 app.use(express.static(__dirname));
