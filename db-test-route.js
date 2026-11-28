@@ -18,4 +18,4 @@ const pool = new Pool({
     rejectUnauthorized: false // Obrigatório ao usar o External URL do Render
   }
 });
-});
+
