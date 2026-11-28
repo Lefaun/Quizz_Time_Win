@@ -9,8 +9,8 @@ app.use(express.json());
 app.use(express.static(__dirname));
 
 const pool = new Pool({
-  connectionString: "postgresql://quizz_time_win_user:gOGVU7bG8TVm0OMdZI1xQE1C1xoY1vO9@dpg-dc5c8onf3r2c73ebes5g-a/quizz_time_win",
-  ssl: { rejectUnauthorized: false }
+  connectionString: process.env.DATABASE_URL,
+  ssl: process.env.DATABASE_URL ? { rejectUnauthorized: false } : false
 });
 
 const port = process.env.PORT || 3000;
@@ -51,6 +51,10 @@ app.get('/', (req, res) => {
   res.sendFile(path.join(__dirname, 'index.html'));
 });
 
+app.get('/pontuacoes.html', (req, res) => {
+  res.sendFile(path.join(__dirname, 'pontuacoes.html'));
+});
+
 // Rota de teste
 app.get('/api/test', (req, res) => {
   res.json({ message: 'API is working!' });
@@ -64,6 +68,16 @@ app.post('/api/submit-questions', async (req, res) => {
     return res.status(400).json({ error: 'Nenhuma questão enviada.' });
   }
 
+  const invalidQuestion = questions.some(q =>
+    !q.question?.trim() ||
+    !q.option1?.trim() ||
+    !q.option2?.trim() ||
+    ![0, 1].includes(Number(q.correctAnswer))
+  );
+  if (invalidQuestion) {
+    return res.status(400).json({ error: 'Preenche todas as questões e opções corretamente.' });
+  }
+
   const client = await pool.connect();
   try {
     await client.query('BEGIN');
@@ -75,8 +89,8 @@ app.post('/api/submit-questions', async (req, res) => {
         q.question,
         q.option1,
         q.option2,
-        q.correctAnswer,
-        q.author || 'Anónimo'
+        Number(q.correctAnswer),
+        typeof q.author === 'string' && q.author.trim() ? q.author.trim().slice(0, 80) : 'Anónimo'
       ]);
     }
 
@@ -105,10 +119,19 @@ app.get('/api/questions', async (req, res) => {
 // Guardar pontuação de um jogador
 app.post('/api/scores', async (req, res) => {
   const { playerName, score, totalQuestions } = req.body;
+  const cleanName = typeof playerName === 'string' ? playerName.trim().slice(0, 80) : '';
+  const cleanScore = Number(score);
+  const cleanTotal = Number(totalQuestions);
+
+  if (!cleanName || !Number.isInteger(cleanScore) || !Number.isInteger(cleanTotal) ||
+      cleanScore < 0 || cleanTotal < 1 || cleanScore > cleanTotal) {
+    return res.status(400).json({ error: 'Dados de pontuação inválidos.' });
+  }
+
   try {
     await pool.query(
       'INSERT INTO scores (player_name, score, total_questions) VALUES ($1, $2, $3)',
-      [playerName, score, totalQuestions]
+      [cleanName, cleanScore, cleanTotal]
     );
     res.status(201).json({ message: 'Pontuação guardada com sucesso!' });
   } catch (error) {
@@ -127,27 +150,6 @@ app.get('/api/scores', async (req, res) => {
   } catch (error) {
     console.error('Error retrieving scores:', error);
     res.status(500).json({ error: 'Erro ao carregar pontuações.' });
-  }
-});
-
-// Gerar e descarregar o ficheiro de pontuações (.csv)
-app.get('/api/scores/download', async (req, res) => {
-  try {
-    const result = await pool.query(
-      'SELECT player_name, score, total_questions, played_at FROM scores ORDER BY played_at DESC'
-    );
-    let csv = 'Jogador,Pontuacao,Total Perguntas,Data\n';
-    result.rows.forEach(row => {
-      const dataFormatada = new Date(row.played_at).toLocaleString('pt-PT');
-      csv += `"${row.player_name}",${row.score},${row.total_questions},"${dataFormatada}"\n`;
-    });
-
-    res.setHeader('Content-Type', 'text/csv; charset=utf-8');
-    res.setHeader('Content-Disposition', 'attachment; filename="pontuacoes_quiz.csv"');
-    res.status(200).send('\uFEFF' + csv);
-  } catch (error) {
-    console.error('Error generating CSV:', error);
-    res.status(500).send('Erro ao gerar ficheiro de pontuações.');
   }
 });
 

@@ -1,6 +1,6 @@
 body {
     font-family: Arial, sans-serif;
-    max-width: 600px;
+    max-width: 800px;
     margin: 0 auto;
     padding: 20px;
     background-color: #f9f9f9;
@@ -14,6 +14,10 @@ h1, h2 {
 .navigation {
     text-align: center;
     margin-bottom: 20px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
 }
 
 .play-button {
@@ -25,6 +29,12 @@ h1, h2 {
     border-radius: 5px;
     cursor: pointer;
     transition: background-color 0.3s;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.navigation .play-button {
+    margin: 0;
 }
 
 .play-button:hover {
@@ -102,4 +112,35 @@ button:hover {
 #submitResult.error {
     background-color: #f8d7da;
     color: #721c24;
+}
+
+.scores-page {
+    background: #fff;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+#scoresTable {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+#scoresTable th,
+#scoresTable td {
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+    text-align: left;
+}
+
+#scoresTable th {
+    background: #f1f5f7;
+}
+
+#scoresStatus {
+    text-align: center;
 }
