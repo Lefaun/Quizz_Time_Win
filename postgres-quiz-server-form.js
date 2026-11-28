@@ -7,7 +7,7 @@ app.use(cors());
 app.use(express.json());
 
 const pool = new Pool({
-  connectionString: process.env.DATABASE_URL,
+  connectionString: "postgresql://quizz_time_win_user:gOGVU7bG8TVm0OMdZI1xQE1C1xoY1vO9@dpg-dc5c8onf3r2c73ebes5g-a/quizz_time_win",
   ssl: { rejectUnauthorized: false }
 });
 
