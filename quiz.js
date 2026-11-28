@@ -24,7 +24,87 @@ document.getElementById('addQuestion').addEventListener('click', function() {
     `;
     document.getElementById('questionsContainer').appendChild(container);
 });
+let currentPlayer = '';
 
+document.getElementById('playQuizBtn').addEventListener('click', async () => {
+    const name = prompt('Qual é o teu nome para começares o Quiz?');
+    if (!name || !name.trim()) {
+        alert('Por favor, insere o teu nome para jogar!');
+        return;
+    }
+
+    currentPlayer = name.trim();
+    document.getElementById('welcomePlayer').textContent = `Jogador: ${currentPlayer}`;
+    document.getElementById('quizPlayArea').style.display = 'block';
+
+    // Busca as questões ao servidor
+    const res = await fetch('/api/questions');
+    const questions = await res.json();
+    iniciarJogo(questions);
+});
+
+function iniciarJogo(questions) {
+    const container = document.getElementById('gameContainer');
+    let currentIndex = 0;
+    let score = 0;
+
+    function mostrarPergunta() {
+        if (currentIndex >= questions.length) {
+            finalizarJogo(score, questions.length);
+            return;
+        }
+
+        const q = questions[currentIndex];
+        container.innerHTML = `
+            <p><small>Criada por: <strong>${q.author || 'Anónimo'}</strong></small></p>
+            <h4>${currentIndex + 1}. ${q.question}</h4>
+            <button type="button" onclick="responder(0)">${q.option1}</button>
+            <button type="button" onclick="responder(1)">${q.option2}</button>
+        `;
+    }
+
+    window.responder = (escolha) => {
+        if (escolha === questions[currentIndex].correct_answer) {
+            score++;
+        }
+        currentIndex++;
+        mostrarPergunta();
+    };
+
+    mostrarPergunta();
+}
+
+async function finalizarJogo(score, total) {
+    document.getElementById('gameContainer').innerHTML = `
+        <h4>Fim do Quiz, ${currentPlayer}!</h4>
+        <p>Acertaste <strong>${score}</strong> de <strong>${total}</strong> perguntas.</p>
+    `;
+
+    // Guarda a pontuação na base de dados
+    await fetch('/api/scores', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            playerName: currentPlayer,
+            score: score,
+            totalQuestions: total
+        })
+    });
+
+    carregarPontuacoes();
+}
+
+async function carregarPontuacoes() {
+    const res = await fetch('/api/scores');
+    const scores = await res.json();
+    const list = document.getElementById('scoresList');
+    list.innerHTML = scores
+        .map(s => `<li><strong>${s.player_name}</strong>: ${s.score}/${s.total_questions} pontos</li>`)
+        .join('');
+}
+
+// Carrega o ranking assim que a página abre
+carregarPontuacoes();
 document.getElementById('quizForm').addEventListener('submit', async function(e) {
     e.preventDefault();
     
