@@ -1,11 +1,36 @@
 let questions = [];
 let currentQuestionIndex = 0;
 let score = 0;
+let playerName = '';
+
+// Pede o nome do jogador assim que a página carrega (ou lê do localStorage se veio do index.html)
+function initPlayer() {
+    const savedName = localStorage.getItem('quizPlayerName');
+    if (savedName && savedName.trim() !== '') {
+        playerName = savedName.trim();
+        localStorage.removeItem('quizPlayerName'); // Limpa para perguntar na próxima vez
+    } else {
+        const inputName = prompt('Qual é o teu nome para jogar o Quiz?');
+        playerName = (inputName && inputName.trim() !== '') ? inputName.trim() : 'Jogador Anónimo';
+    }
+
+    const playerDisplay = document.getElementById('playerNameDisplay');
+    if (playerDisplay) {
+        playerDisplay.textContent = `Jogador: ${playerName}`;
+    }
+}
 
 async function fetchQuestions() {
     try {
         const response = await fetch('/api/questions');
         questions = await response.json();
+
+        if (!Array.isArray(questions) || questions.length === 0) {
+            document.getElementById('questionContainer').innerHTML = 
+                '<p>Ainda não existem questões na base de dados. Adiciona algumas primeiro!</p>';
+            return;
+        }
+
         shuffleQuestions();
         displayQuestion();
     } catch (error) {
@@ -24,7 +49,8 @@ function shuffleQuestions() {
 
 function displayQuestion() {
     const questionContainer = document.getElementById('questionContainer');
-    document.getElementById('scoreValue').textContent = score;
+    const scoreEl = document.getElementById('scoreValue');
+    if (scoreEl) scoreEl.textContent = score;
 
     if (currentQuestionIndex >= questions.length) {
         showGameOver();
@@ -36,6 +62,7 @@ function displayQuestion() {
 
     questionContainer.innerHTML = `
         <div class="question-card">
+            <p class="question-author"><small>Submetida por: <strong>${question.author || 'Anónimo'}</strong></small></p>
             <h2>Questão ${currentQuestionIndex + 1}</h2>
             <p>${question.question}</p>
             ${options.map((option, index) => `
@@ -56,7 +83,9 @@ function checkAnswer(selectedOption) {
         buttons[selectedOption].classList.add('correct');
     } else {
         buttons[selectedOption].classList.add('incorrect');
-        buttons[question.correct_answer].classList.add('correct');
+        if (buttons[question.correct_answer]) {
+            buttons[question.correct_answer].classList.add('correct');
+        }
     }
 
     setTimeout(() => {
@@ -65,13 +94,51 @@ function checkAnswer(selectedOption) {
     }, 1500);
 }
 
-function showGameOver() {
+async function showGameOver() {
     document.getElementById('questionContainer').style.display = 'none';
     document.getElementById('gameOver').style.display = 'block';
-    document.getElementById('finalScore').textContent = score;
+    document.getElementById('finalScore').textContent = `${score} / ${questions.length}`;
+
+    // Guarda a pontuação na base de dados
+    try {
+        await fetch('/api/scores', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                playerName: playerName,
+                score: score,
+                totalQuestions: questions.length
+            })
+        });
+        loadScores(); // Atualiza a lista de pontuações no ecrã
+    } catch (error) {
+        console.error('Erro ao guardar pontuação:', error);
+    }
+}
+
+async function loadScores() {
+    const scoresList = document.getElementById('scoresList');
+    if (!scoresList) return;
+
+    try {
+        const res = await fetch('/api/scores');
+        const scores = await res.json();
+        scoresList.innerHTML = scores
+            .map(s => `<li><strong>${s.player_name}</strong>: ${s.score}/${s.total_questions} pontos</li>`)
+            .join('');
+    } catch (error) {
+        console.error('Erro ao carregar ranking:', error);
+    }
 }
 
 function restartGame() {
+    const newName = prompt('Nome do jogador para a nova partida:', playerName);
+    if (newName && newName.trim() !== '') {
+        playerName = newName.trim();
+        const playerDisplay = document.getElementById('playerNameDisplay');
+        if (playerDisplay) playerDisplay.textContent = `Jogador: ${playerName}`;
+    }
+
     currentQuestionIndex = 0;
     score = 0;
     document.getElementById('questionContainer').style.display = 'block';
@@ -80,4 +147,6 @@ function restartGame() {
     displayQuestion();
 }
 
+initPlayer();
 fetchQuestions();
+loadScores();
