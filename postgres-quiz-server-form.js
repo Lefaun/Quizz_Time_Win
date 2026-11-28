@@ -89,3 +89,34 @@ app.get('/api/questions', async (req, res) => {
 app.listen(port, () => {
     console.log(`Server running on port ${port}`);
 });
+async function initDB() {
+  try {
+    // 1. Tabela de questões (adiciona a coluna author se ainda não existir)
+    await pool.query(`
+      CREATE TABLE IF NOT EXISTS questions (
+        id SERIAL PRIMARY KEY,
+        question TEXT NOT NULL,
+        option1 TEXT NOT NULL,
+        option2 TEXT NOT NULL,
+        correct_answer INTEGER NOT NULL,
+        author TEXT DEFAULT 'Anónimo'
+      );
+    `);
+    await pool.query(`ALTER TABLE questions ADD COLUMN IF NOT EXISTS author TEXT DEFAULT 'Anónimo';`);
+
+    // 2. Tabela de pontuações
+    await pool.query(`
+      CREATE TABLE IF NOT EXISTS scores (
+        id SERIAL PRIMARY KEY,
+        player_name TEXT NOT NULL,
+        score INTEGER NOT NULL,
+        total_questions INTEGER NOT NULL,
+        played_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+    `);
+    console.log('Tabelas "questions" e "scores" prontas!');
+  } catch (err) {
+    console.error('Erro ao inicializar base de dados:', err);
+  }
+}
+initDB();
