@@ -17,7 +17,7 @@ const path = require('path');
 
 // Ajusta 'public' e 'nome-do-teu-ficheiro.html' conforme a tua estrutura de pastas
 app.get('/', (req, res) => {
-  res.sendFile(path.join(__dirname, 'public', 'play.html'));
+  res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
 
 // Test route
