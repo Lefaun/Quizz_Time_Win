@@ -1,4 +1,3 @@
-js
 const express = require('express');
 const cors = require('cors');
 const { Pool } = require('pg');
@@ -12,19 +11,12 @@ const pool = new Pool({
   ssl: { rejectUnauthorized: false }
 });
 
-const app = express();
 const port = process.env.PORT || 3000;
 
-app.use(cors());
-app.use(bodyParser.json());
-app.use(express.static('public'));
 
-const pool = new Pool({
-    connectionString: process.env.DATABASE_URL,
-    ssl: {
-        rejectUnauthorized: false
-    }
-});
+app.use(bodyParser.json());
+
+
 
 // Test route
 app.get('/api/test', (req, res) => {
