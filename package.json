@@ -5,6 +5,7 @@
   "main": "postgres-quiz-server-form.js",
   "scripts": {
     "start": "node postgres-quiz-server-form.js"
+    "engines": { "node": "22.x" }
   },
   "dependencies": {
     "express": "^4.17.1",
