@@ -1,0 +1,485 @@
+{
+  "questions": [
+    {
+      "id": 1,
+      "question": "Para que serve um computador?",
+      "option1": "Para processar informação e realizar tarefas.",
+      "option2": "Apenas para jogar.",
+      "correct_answer": 0,
+      "author": "Alunos 5.º Ano"
+    },
+    {
+      "id": 2,
+      "question": "Qual destes equipamentos permite escrever no computador?",
+      "option1": "Rato.",
+      "option2": "Teclado.",
+      "correct_answer": 1,
+      "author": "Alunos 5.º Ano"
+    },
+    {
+      "id": 3,
+      "question": "Qual é a função do rato?",
+      "option1": "Controlar o cursor no ecrã.",
+      "option2": "Imprimir documentos.",
+      "correct_answer": 0,
+      "author": "Alunos 5.º Ano"
+    },
+    {
+      "id": 4,
+      "question": "O que é um monitor?",
+      "option1": "Um dispositivo para ouvir música.",
+      "option2": "Um ecrã que apresenta informação.",
+      "correct_answer": 1,
+      "author": "Alunos 5.º Ano"
+    },
+    {
+      "id": 5,
+      "question": "Qual destes componentes é utilizado para guardar ficheiros?",
+      "option1": "Disco rígido.",
+      "option2": "Coluna de som.",
+      "correct_answer": 0,
+      "author": "Alunos 5.º Ano"
+    },
+    {
+      "id": 6,
+      "question": "O que é um ficheiro?",
+      "option1": "Um tipo de teclado.",
+      "option2": "Um conjunto de informação guardada no computador.",
+      "correct_answer": 1,
+      "author": "Alunos 5.º Ano"
+    },
+    {
+      "id": 7,
+      "question": "Para que serve uma impressora?",
+      "option1": "Para imprimir documentos em papel.",
+      "option2": "Para navegar na Internet.",
+      "correct_answer": 0,
+      "author": "Alunos 5.º Ano"
+    },
+    {
+      "id": 8,
+      "question": "O que é a Internet?",
+      "option1": "Um programa de desenho.",
+      "option2": "Uma rede mundial de computadores ligados entre si.",
+      "correct_answer": 1,
+      "author": "Alunos 5.º Ano"
+    },
+    {
+      "id": 9,
+      "question": "Qual destes programas permite escrever textos?",
+      "option1": "Processador de texto.",
+      "option2": "Calculadora.",
+      "correct_answer": 0,
+      "author": "Alunos 5.º Ano"
+    },
+    {
+      "id": 10,
+      "question": "O que devemos fazer antes de desligar o computador?",
+      "option1": "Retirar todos os cabos.",
+      "option2": "Guardar o trabalho e encerrar corretamente.",
+      "correct_answer": 1,
+      "author": "Alunos 5.º Ano"
+    },
+    {
+      "id": 11,
+      "question": "Qual destes é um dispositivo de entrada?",
+      "option1": "Teclado.",
+      "option2": "Monitor.",
+      "correct_answer": 0,
+      "author": "Alunos 5.º Ano"
+    },
+    {
+      "id": 12,
+      "question": "O que é uma palavra-passe?",
+      "option1": "Um nome de um programa.",
+      "option2": "Um código secreto utilizado para proteger o acesso.",
+      "correct_answer": 1,
+      "author": "Alunos 5.º Ano"
+    },
+    {
+      "id": 13,
+      "question": "Para que serve uma pasta no computador?",
+      "option1": "Para organizar ficheiros.",
+      "option2": "Para aumentar o volume do som.",
+      "correct_answer": 0,
+      "author": "Alunos 5.º Ano"
+    },
+    {
+      "id": 14,
+      "question": "Qual destes é um navegador de Internet?",
+      "option1": "Paint.",
+      "option2": "Google Chrome.",
+      "correct_answer": 1,
+      "author": "Alunos 5.º Ano"
+    },
+    {
+      "id": 15,
+      "question": "O que significa fazer uma cópia de segurança?",
+      "option1": "Criar uma cópia dos ficheiros para evitar perdê-los.",
+      "option2": "Apagar todos os documentos.",
+      "correct_answer": 0,
+      "author": "Alunos 5.º Ano"
+    },
+    {
+      "id": 16,
+      "question": "O que é a Inteligência Artificial (IA)?",
+      "option1": "Um tipo de teclado.",
+      "option2": "Uma tecnologia que permite às máquinas realizar tarefas que normalmente exigem inteligência humana.",
+      "correct_answer": 1,
+      "author": "Alunos 5.º Ano"
+    },
+    {
+      "id": 17,
+      "question": "Qual destas situações utiliza Inteligência Artificial?",
+      "option1": "Um assistente virtual que responde a perguntas.",
+      "option2": "Um lápis de carvão.",
+      "correct_answer": 0,
+      "author": "Alunos 5.º Ano"
+    },
+    {
+      "id": 18,
+      "question": "A Inteligência Artificial consegue aprender com exemplos?",
+      "option1": "Não, nunca.",
+      "option2": "Sim, através de dados e métodos de aprendizagem.",
+      "correct_answer": 1,
+      "author": "Alunos 5.º Ano"
+    },
+    {
+      "id": 19,
+      "question": "Qual destes pode ser um assistente de Inteligência Artificial?",
+      "option1": "Uma calculadora simples.",
+      "option2": "Um chatbot que conversa com pessoas.",
+      "correct_answer": 1,
+      "author": "Alunos 5.º Ano"
+    },
+    {
+      "id": 20,
+      "question": "A IA pode ajudar a traduzir textos?",
+      "option1": "Sim.",
+      "option2": "Não.",
+      "correct_answer": 0,
+      "author": "Alunos 5.º Ano"
+    },
+    {
+      "id": 21,
+      "question": "O que devemos fazer quando a IA nos dá uma informação?",
+      "option1": "Acreditar sempre sem verificar.",
+      "option2": "Confirmar se a informação está correta.",
+      "correct_answer": 1,
+      "author": "Alunos 5.º Ano"
+    },
+    {
+      "id": 22,
+      "question": "A Inteligência Artificial pode ajudar os médicos?",
+      "option1": "Sim, pode ajudar a analisar informação e imagens médicas.",
+      "option2": "Não, não pode ter qualquer utilidade na saúde.",
+      "correct_answer": 0,
+      "author": "Alunos 5.º Ano"
+    },
+    {
+      "id": 23,
+      "question": "Qual destes exemplos utiliza IA?",
+      "option1": "Uma cadeira de madeira.",
+      "option2": "Um sistema que reconhece rostos em imagens.",
+      "correct_answer": 1,
+      "author": "Alunos 5.º Ano"
+    },
+    {
+      "id": 24,
+      "question": "A Inteligência Artificial pode cometer erros?",
+      "option1": "Sim.",
+      "option2": "Não.",
+      "correct_answer": 0,
+      "author": "Alunos 5.º Ano"
+    },
+    {
+      "id": 25,
+      "question": "Devemos partilhar a nossa morada e palavra-passe com um chatbot desconhecido?",
+      "option1": "Sim, sempre.",
+      "option2": "Não, devemos proteger os nossos dados pessoais.",
+      "correct_answer": 1,
+      "author": "Alunos 5.º Ano"
+    },
+    {
+      "id": 26,
+      "question": "O que é um robô inteligente?",
+      "option1": "Um objeto que funciona sempre sem energia.",
+      "option2": "Uma máquina que pode executar tarefas utilizando sensores e programação inteligente.",
+      "correct_answer": 1,
+      "author": "Alunos 5.º Ano"
+    },
+    {
+      "id": 27,
+      "question": "A IA pode ajudar a criar imagens?",
+      "option1": "Sim.",
+      "option2": "Não.",
+      "correct_answer": 0,
+      "author": "Alunos 5.º Ano"
+    },
+    {
+      "id": 28,
+      "question": "Qual é uma utilização da IA na educação?",
+      "option1": "Substituir todos os professores.",
+      "option2": "Ajudar a explicar matérias e a praticar exercícios.",
+      "correct_answer": 1,
+      "author": "Alunos 5.º Ano"
+    },
+    {
+      "id": 29,
+      "question": "A IA tem sentimentos exatamente como os seres humanos?",
+      "option1": "Sim, sente emoções humanas.",
+      "option2": "Não, simula conversas e respostas, mas não sente como uma pessoa.",
+      "correct_answer": 1,
+      "author": "Alunos 5.º Ano"
+    },
+    {
+      "id": 30,
+      "question": "Quem deve ser responsável pela utilização correta da IA?",
+      "option1": "As pessoas que a utilizam e desenvolvem.",
+      "option2": "Apenas os computadores.",
+      "correct_answer": 0,
+      "author": "Alunos 5.º Ano"
+    },
+    {
+      "id": 31,
+      "question": "O que é um algoritmo?",
+      "option1": "Um conjunto de passos organizados para resolver um problema.",
+      "option2": "Uma peça do computador.",
+      "correct_answer": 0,
+      "author": "Alunos 5.º Ano"
+    },
+    {
+      "id": 32,
+      "question": "Qual destas situações representa um algoritmo?",
+      "option1": "Olhar para um livro.",
+      "option2": "Seguir os passos de uma receita de culinária.",
+      "correct_answer": 1,
+      "author": "Alunos 5.º Ano"
+    },
+    {
+      "id": 33,
+      "question": "Qual deve ser o primeiro passo de um algoritmo para lavar as mãos?",
+      "option1": "Abrir a torneira.",
+      "option2": "Secar as mãos.",
+      "correct_answer": 0,
+      "author": "Alunos 5.º Ano"
+    },
+    {
+      "id": 34,
+      "question": "O que significa uma sequência de instruções?",
+      "option1": "Uma lista de desenhos sem ordem.",
+      "option2": "Um conjunto de passos realizados por uma determinada ordem.",
+      "correct_answer": 1,
+      "author": "Alunos 5.º Ano"
+    },
+    {
+      "id": 35,
+      "question": "Se um algoritmo tiver instruções fora de ordem, o que pode acontecer?",
+      "option1": "A tarefa pode não ser realizada corretamente.",
+      "option2": "A tarefa fica sempre mais rápida.",
+      "correct_answer": 0,
+      "author": "Alunos 5.º Ano"
+    },
+    {
+      "id": 36,
+      "question": "O que é uma condição num algoritmo?",
+      "option1": "Uma imagem.",
+      "option2": "Uma pergunta que permite escolher entre diferentes caminhos.",
+      "correct_answer": 1,
+      "author": "Alunos 5.º Ano"
+    },
+    {
+      "id": 37,
+      "question": "Se chover, levo um guarda-chuva. Esta frase representa:",
+      "option1": "Uma condição.",
+      "option2": "Uma repetição.",
+      "correct_answer": 0,
+      "author": "Alunos 5.º Ano"
+    },
+    {
+      "id": 38,
+      "question": "O que significa repetir uma instrução?",
+      "option1": "Apagá-la.",
+      "option2": "Executá-la várias vezes.",
+      "correct_answer": 1,
+      "author": "Alunos 5.º Ano"
+    },
+    {
+      "id": 39,
+      "question": "Se um robô avançar três vezes, quantos movimentos para a frente realiza?",
+      "option1": "Três.",
+      "option2": "Um.",
+      "correct_answer": 0,
+      "author": "Alunos 5.º Ano"
+    },
+    {
+      "id": 40,
+      "question": "Para que serve um fluxograma?",
+      "option1": "Para ouvir música.",
+      "option2": "Para representar visualmente os passos de um processo.",
+      "correct_answer": 1,
+      "author": "Alunos 5.º Ano"
+    },
+    {
+      "id": 41,
+      "question": "Qual é a melhor forma de resolver um problema complicado?",
+      "option1": "Dividi-lo em problemas mais pequenos.",
+      "option2": "Ignorá-lo.",
+      "correct_answer": 0,
+      "author": "Alunos 5.º Ano"
+    },
+    {
+      "id": 42,
+      "question": "O que significa detetar um erro num algoritmo?",
+      "option1": "Criar um novo computador.",
+      "option2": "Identificar uma instrução que não funciona corretamente.",
+      "correct_answer": 1,
+      "author": "Alunos 5.º Ano"
+    },
+    {
+      "id": 43,
+      "question": "Se uma personagem estiver virada para a direita e rodar 90 graus, o que acontece?",
+      "option1": "Muda de direção.",
+      "option2": "Desaparece.",
+      "correct_answer": 0,
+      "author": "Alunos 5.º Ano"
+    },
+    {
+      "id": 44,
+      "question": "Num algoritmo, o que acontece se uma condição for verdadeira?",
+      "option1": "O computador desliga-se sempre.",
+      "option2": "É executida a ação definida para essa condição.",
+      "correct_answer": 1,
+      "author": "Alunos 5.º Ano"
+    },
+    {
+      "id": 45,
+      "question": "Qual é a importância da ordem das instruções?",
+      "option1": "Ajuda a garantir que o resultado é correto.",
+      "option2": "Não tem qualquer importância.",
+      "correct_answer": 0,
+      "author": "Alunos 5.º Ano"
+    },
+    {
+      "id": 46,
+      "question": "O que é programar?",
+      "option1": "Pintar um computador.",
+      "option2": "Escrever instruções para um computador executar.",
+      "correct_answer": 1,
+      "author": "Alunos 5.º Ano"
+    },
+    {
+      "id": 47,
+      "question": "Qual destas ferramentas é utilizada para aprender programação através de blocos?",
+      "option1": "Scratch.",
+      "option2": "Calculadora.",
+      "correct_answer": 0,
+      "author": "Alunos 5.º Ano"
+    },
+    {
+      "id": 48,
+      "question": "O que é uma personagem no Scratch?",
+      "option1": "Uma palavra-passe.",
+      "option2": "Um objeto que pode executar ações no projeto.",
+      "correct_answer": 1,
+      "author": "Alunos 5.º Ano"
+    },
+    {
+      "id": 49,
+      "question": "Para que serve um bloco de movimento no Scratch?",
+      "option1": "Para fazer uma personagem mover-se.",
+      "option2": "Para desligar o computador.",
+      "correct_answer": 0,
+      "author": "Alunos 5.º Ano"
+    },
+    {
+      "id": 50,
+      "question": "O que significa clicar na bandeira verde no Scratch?",
+      "option1": "Apagar o projeto.",
+      "option2": "Iniciar o programa.",
+      "correct_answer": 1,
+      "author": "Alunos 5.º Ano"
+    },
+    {
+      "id": 51,
+      "question": "O que é um ciclo de repetição na programação?",
+      "option1": "Uma instrução que permite repetir ações.",
+      "option2": "Uma forma de apagar ficheiros.",
+      "correct_answer": 0,
+      "author": "Alunos 5.º Ano"
+    },
+    {
+      "id": 52,
+      "question": "Se programarmos uma personagem para avançar 10 passos e depois mais 10, quantos passos avança?",
+      "option1": "10 passos.",
+      "option2": "20 passos.",
+      "correct_answer": 1,
+      "author": "Alunos 5.º Ano"
+    },
+    {
+      "id": 53,
+      "question": "O que é uma variável?",
+      "option1": "Um espaço onde podemos guardar um valor ou informação.",
+      "option2": "Um tipo de monitor.",
+      "correct_answer": 0,
+      "author": "Alunos 5.º Ano"
+    },
+    {
+      "id": 54,
+      "question": "Para que serve o comando \"Se... então\"?",
+      "option1": "Para desligar o programa.",
+      "option2": "Para executar uma ação quando uma condição é verdadeira.",
+      "correct_answer": 1,
+      "author": "Alunos 5.º Ano"
+    },
+    {
+      "id": 55,
+      "question": "O que é um erro de programação?",
+      "option1": "Um problema que impede o programa de funcionar como esperado.",
+      "option2": "Uma nova funcionalidade do computador.",
+      "correct_answer": 0,
+      "author": "Alunos 5.º Ano"
+    },
+    {
+      "id": 56,
+      "question": "O que devemos fazer quando um programa não funciona corretamente?",
+      "option1": "Deixar de tentar.",
+      "option2": "Procurar o erro e corrigi-lo.",
+      "correct_answer": 1,
+      "author": "Alunos 5.º Ano"
+    },
+    {
+      "id": 57,
+      "question": "Qual destas opções representa uma linguagem de programação?",
+      "option1": "Python.",
+      "option2": "HDMI.",
+      "correct_answer": 0,
+      "author": "Alunos 5.º Ano"
+    },
+    {
+      "id": 58,
+      "question": "O que acontece quando executamos um programa?",
+      "option1": "O computador apaga todos os ficheiros.",
+      "option2": "O computador segue as instruções escritas no programa.",
+      "correct_answer": 1,
+      "author": "Alunos 5.º Ano"
+    },
+    {
+      "id": 59,
+      "question": "Qual é a sequência correta para criar um pequeno programa?",
+      "option1": "Pensar no problema, escrever as instruções, testar e corrigir.",
+      "option2": "Apagar tudo, desligar o computador e começar sem pensar.",
+      "correct_answer": 0,
+      "author": "Alunos 5.º Ano"
+    },
+    {
+      "id": 60,
+      "question": "Porque é importante aprender programação?",
+      "option1": "Apenas para jogar videojogos.",
+      "option2": "Para desenvolver o pensamento lógico, resolver problemas e criar soluções digitais.",
+      "correct_answer": 1,
+      "author": "Alunos 5.º Ano"
+    }
+  ],
+  "scores": []
+}

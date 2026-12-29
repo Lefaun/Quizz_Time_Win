@@ -5,6 +5,7 @@ let score = 0;
 async function fetchQuestions() {
     try {
         const response = await fetch('/api/questions');
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
         questions = await response.json();
         shuffleQuestions();
         displayQuestion();

@@ -43,6 +43,7 @@ document.getElementById('playQuizBtn').addEventListener('click', async () => {
 
     // Busca as questões ao servidor
     const res = await fetch('/api/questions');
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const questions = await res.json();
     iniciarJogo(questions);
 });
