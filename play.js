@@ -23,6 +23,7 @@ function initPlayer() {
 async function fetchQuestions() {
     try {
         const response = await fetch('/api/questions');
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
         questions = await response.json();
 
         if (!Array.isArray(questions) || questions.length === 0) {
